@@ -1,39 +1,43 @@
-import { useState, useEffect } from 'react';
-import './css/App.css';
+import { useState, useEffect } from 'react'; // Importing the necessary hooks
+import './css/App.css'; // Importing the CSS file for styling
 
 function App() {
+
+  // Creating the useState Hooks components
  let [pass,setPass] = useState("");
  let [rangeVal, setRangeVal] = useState(10);
  let [isNumAllowed, setIsNumAllowed] = useState(false);
  let [isSpCharAllowed, setIsSpCharAllowed] = useState(false);
 
+ // creating the variable strings for holding the password generation content
  let alphaStr = "qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM";
  const num = "1234567890";
  const spChar = "~!@#$%^&*()_+-=`[]{}|;:,.<>?";
 
 
- useEffect(() => {
-  let passStr = '';
+ useEffect(() => { // Calling use Effect
+  let passStr = ''; // initializing the empty password string
 
-  if (isNumAllowed) {
+  if (isNumAllowed) { // adding numbers if asked
     alphaStr = alphaStr + num;
   }
 
-  if (isSpCharAllowed) {
+  if (isSpCharAllowed) { // adding special characters if asked
     alphaStr = alphaStr + spChar;
   }
 
+    // logic for generating the password
    for (let index = 0; index < rangeVal; index++) {
     let randNum = Math.random();
     let randInd = randNum * alphaStr.length;
     let charToAdd = alphaStr.charAt(randInd);
     passStr = passStr + charToAdd;
   }
-  setPass(passStr)
+  setPass(passStr) // updating the password value
  }
- , [ rangeVal, isNumAllowed, isSpCharAllowed])
+ , [ rangeVal, isNumAllowed, isSpCharAllowed] ) // dependency array
 
- async function copyText(val) {
+ async function copyText(val) { // function/logic to copy the password to the clipboard
   try {
     await navigator.clipboard.writeText(val);
     console.log("Text copied!");
@@ -79,4 +83,4 @@ function App() {
   )
 }
 
-export default App
+export default App;

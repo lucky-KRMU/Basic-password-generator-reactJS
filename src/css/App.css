@@ -1,3 +1,4 @@
+/* basic styling */
 *{
     margin: 0;
     padding: 0;
@@ -6,7 +7,6 @@
 h1{
     text-align: center;
     color: white;
-    /* font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; */
     margin: 10vh 0;
     font-size: 3rem;
 }
@@ -33,6 +33,10 @@ h1{
 
 .box input[type="range"]{
     cursor: pointer;
+    accent-color: orangered;
+}
+
+.box input[type="checkbox"]{
     accent-color: orangered;
 }
 
