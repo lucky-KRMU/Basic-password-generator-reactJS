@@ -1,33 +1,80 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState, useEffect } from 'react';
+import './css/App.css';
 
 function App() {
-  const [count, setCount] = useState(0)
+ let [pass,setPass] = useState("");
+ let [rangeVal, setRangeVal] = useState(10);
+ let [isNumAllowed, setIsNumAllowed] = useState(false);
+ let [isSpCharAllowed, setIsSpCharAllowed] = useState(false);
+
+ let alphaStr = "qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM";
+ const num = "1234567890";
+ const spChar = "~!@#$%^&*()_+-=`[]{}|;:,.<>?";
+
+
+ useEffect(() => {
+  let passStr = '';
+
+  if (isNumAllowed) {
+    alphaStr = alphaStr + num;
+  }
+
+  if (isSpCharAllowed) {
+    alphaStr = alphaStr + spChar;
+  }
+
+   for (let index = 0; index < rangeVal; index++) {
+    let randNum = Math.random();
+    let randInd = randNum * alphaStr.length;
+    let charToAdd = alphaStr.charAt(randInd);
+    passStr = passStr + charToAdd;
+  }
+  setPass(passStr)
+ }
+ , [ rangeVal, isNumAllowed, isSpCharAllowed])
+
+ async function copyText(val) {
+  try {
+    await navigator.clipboard.writeText(val);
+    console.log("Text copied!");
+    alert("Text is Copied");
+  } catch (err) {
+    console.error("Failed to copy:", err);
+  }
+}
+
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+      <h1>Password Generator Using ReactJS</h1>
+      <div className="box">
+        <input type="text"
+          value={pass}
+          readOnly
+        />
+        <button onClick={()=> copyText(pass)}>Copy</button>
+
+        <br /><br />
+        <div className="options-flex">
+        <input type="range" id='length'
+        min={0}
+        max={50}
+        value={rangeVal}
+        onChange={(e)=>setRangeVal(e.target.value)}
+        />
+        <label htmlFor="length">Length: {rangeVal}</label>
+
+        <input type="checkbox" id="numbers" 
+        onChange={(e)=> setIsNumAllowed(e.target.checked)}
+        />
+        <label htmlFor="numbers">Numbers</label>
+
+        <input type="checkbox" id="spChar"
+        onChange={(e)=> setIsSpCharAllowed(e.target.checked)}
+        />
+        <label htmlFor="spChar">Special Character</label>
+        </div>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
     </>
   )
 }
